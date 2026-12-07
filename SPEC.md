@@ -147,28 +147,32 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 | ID | Feature | Status | Where | Requirements |
 | --- | --- | --- | --- | --- |
-| [RECON-001](features/features.yml) | Neutral schemas and the single monthly number | planned | [`SPEC.md`](SPEC.md) | §2, §5.1 |
+| [RECON-001](features/features.yml) | Neutral schemas and the single monthly number | shipped | [`recon_engine/residual.py`](recon_engine/residual.py) · [`README.md`](README.md) | §2, §5.1 |
 | [RECON-002](features/features.yml) | Six-bucket decomposition, gross not net, with transfer logging | planned | [`SPEC.md`](SPEC.md) | §3 |
 | [RECON-003](features/features.yml) | Django ERP adapter and a minimal period view | planned | [`SPEC.md`](SPEC.md) | §5.2, §5.3 |
 | [RECON-004](features/features.yml) | Learned expectation: one regression per GL account | planned | [`SPEC.md`](SPEC.md) | §4.1 |
 | [RECON-005](features/features.yml) | Anomaly detection on standardized residuals | planned | [`SPEC.md`](SPEC.md) | §4.2, §4.3, §4.4 |
 | [RECON-006](features/features.yml) | File and API adapters for standalone use | planned | [`SPEC.md`](SPEC.md) | §5.2 |
-| [RECON-007](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [RECON-007](features/features.yml) | Missions in constitution §1 | shipped | [`docs/amendments/0002-mission-statement.md`](docs/amendments/0002-mission-statement.md) · [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [RECON-008](features/features.yml) | Source-document linkage with match confidence | planned | [`SPEC.md`](SPEC.md) | §5.1, §1 |
+| [RECON-009](features/features.yml) | Residual evidence export | planned | [`SPEC.md`](SPEC.md) | §4.4, §5.1 |
+| [RECON-010](features/features.yml) | Open synthetic sample dataset and worked example | planned | [`README.md`](README.md) | §1.1, §2 |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
-| §2 | RECON-001 |
-| §5.1 | RECON-001 |
+| §2 | RECON-001, RECON-010 |
+| §5.1 | RECON-001, RECON-008, RECON-009 |
 | §3 | RECON-002 |
 | §5.2 | RECON-003, RECON-006 |
 | §5.3 | RECON-003 |
 | §4.1 | RECON-004 |
 | §4.2 | RECON-005 |
 | §4.3 | RECON-005 |
-| §4.4 | RECON-005 |
-| §1.1 | RECON-007 |
+| §4.4 | RECON-005, RECON-009 |
+| §1.1 | RECON-007, RECON-010 |
+| §1 | RECON-008 |
 <!-- features:end -->
 
 ## 7. Open questions
@@ -177,3 +181,4 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 - How much history is needed before the learned-expectation layer is trustworthy.
 - Whether the anomaly score should be a single scalar or a vector per detection method.
 - Governance: who may reclassify between buckets, and whether the engine should be able to block a close.
+- Where the § 5.1 linkage sits in the build order. § 5.1 promises probabilistic matching with a recorded match confidence, but no step in § 6 owns it; it is catalogued as RECON-008 (planned), with the evidence export (RECON-009) and the open sample dataset (RECON-010) beside it.
