@@ -50,19 +50,28 @@ repo: bamr87/recon-engine
 # its section numbers, and it carries the generated "Feature catalog" block.
 prd: SPEC.md
 
-# One entry per step of the build order (SPEC.md § 6). Nothing runs yet, so every
-# entry is `planned`; a step flips to `shipped` in the PR that implements, tests
-# and documents it. Ids RECON-NNN are stable and never reused.
+# One entry per step of the build order (SPEC.md § 6), then capabilities SPEC.md
+# promises outside the numbered steps (RECON-008 onward). A step flips to
+# `shipped` in the PR that implements, tests and documents it; build step 1
+# shipped in 0.1.0. Ids RECON-NNN are stable and never reused.
 features:
   - id: RECON-001
     title: "Neutral schemas and the single monthly number"
     description: "Load an operational event stream and a GL posting stream in the neutral schemas and get one monthly residual: GL-implied production value minus operations-implied production value."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     prd: ["§2", "§5.1"]
     surface: api
-    docs: SPEC.md
+    link: recon_engine/residual.py
+    docs: README.md
     tags: [build-step-1, core]
+    date: "2026-11-18"
+    provenance: { introduced_in: "0.1.0", pr: 8, issue: 4 }
+    tests:
+      - tests/test_residual.py
+      - tests/test_schemas.py
+      - tests/test_package.py
+      - tests/test_readme.py
   - id: RECON-002
     title: "Six-bucket decomposition, gross not net, with transfer logging"
     description: "Decompose the monthly residual into material, labor and machine, overhead absorption, timing, ghost and unexplained, never netting offsetting items, and log every inter-bucket transfer without an operational event as a flow into Unexplained."
@@ -111,8 +120,41 @@ features:
   - id: RECON-007
     title: "Missions in constitution §1"
     description: "Three product missions under one direction statement, ratified through amendment 0002."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     prd: ["§1.1"]
     surface: docs
+    link: docs/amendments/0002-mission-statement.md
     docs: "docs/constitution.md"
+    date: "2026-11-18"
+    provenance: { pr: 9 }
+  - id: RECON-008
+    title: "Source-document linkage with match confidence"
+    description: "Link each GL posting to the operational events behind it, exactly on the source-document key or probabilistically with a recorded confidence and evidence, and list both orphan sets: GL lines with no event and events with no GL footprint."
+    implemented: false
+    status: planned
+    prd: ["§5.1", "§1"]
+    surface: api
+    docs: SPEC.md
+    tags: [core, linkage]
+    provenance: { issue: 20 }
+  - id: RECON-009
+    title: "Residual evidence export"
+    description: "Export a period's result as a versioned, deterministic JSON document (Decimals as strings, an input fingerprint) that an auditor or the ERP module can store and diff month over month."
+    implemented: false
+    status: planned
+    prd: ["§4.4", "§5.1"]
+    surface: api
+    docs: SPEC.md
+    tags: [core, audit]
+    provenance: { issue: 21 }
+  - id: RECON-010
+    title: "Open synthetic sample dataset and worked example"
+    description: "Run the engine on a small, fully synthetic manufacturer's month with planted anomalies and a walkthrough that explains every number."
+    implemented: false
+    status: planned
+    prd: ["§1.1", "§2"]
+    surface: docs
+    docs: README.md
+    tags: [examples, transparency]
+    provenance: { issue: 22 }
