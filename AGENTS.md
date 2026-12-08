@@ -28,7 +28,7 @@ CI (`.github/workflows/ci.yml`, the hub's standard-ci) installs the package and 
 
 ## Layout
 
-See [`SCHEMA.md`](SCHEMA.md). In brief: `SPEC.md` is the design of record, `recon_engine/` is the core package (a stub until build step 1 lands), `docs/` holds the constitution, the amendment log and the ADRs, `features/features.yml` is the feature catalog (ids `RECON-NNN`), `tools/` holds the vendored prose check, and `.github/` holds the CI callers, the issue forms and the SDLC profile. `tests/` arrives with build step 1.
+See [`SCHEMA.md`](SCHEMA.md). In brief: `SPEC.md` is the design of record, `recon_engine/` is the core package (build step 1: `schemas.py` for the neutral schemas, `residual.py` for the single monthly number), `tests/` is its pytest suite, `docs/` holds the constitution, the amendment log and the ADRs, `features/features.yml` is the feature catalog (ids `RECON-NNN`), `tools/` holds the prose check vendored from the hub (don't reformat it; see #11), and `.github/` holds the CI callers, the issue forms and the SDLC profile.
 
 ## Conventions
 
